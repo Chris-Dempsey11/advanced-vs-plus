@@ -372,31 +372,6 @@
   .rate-table td.plus-rate { text-align: center; color: var(--plus-light); font-weight: 700; }
   .rate-table td.save-rate { text-align: center; color: var(--ok); font-weight: 700; }
   .rate-note { font-size: .78rem; color: var(--muted); margin-top: 10px; line-height: 1.55; }
-  .savings-calc {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--card-radius);
-    padding: 28px 32px;
-  }
-  .calc-title { font-size: 1rem; font-weight: 800; color: var(--text); margin-bottom: 6px; }
-  .calc-sub { font-size: .82rem; color: var(--muted); margin-bottom: 24px; line-height: 1.5; }
-  .calc-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 16px; margin-bottom: 24px; }
-  .calc-field label { display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin-bottom: 7px; }
-  .calc-field input, .calc-field select {
-    width: 100%; background: var(--surface2); border: 1px solid var(--border);
-    border-radius: 8px; padding: 11px 14px; color: var(--text); font-size: .9rem; font-family: var(--font);
-    outline: none; transition: border-color .15s;
-  }
-  .calc-field input:focus, .calc-field select:focus { border-color: var(--plus); }
-  .calc-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap: 12px; }
-  .calc-result-card {
-    background: var(--surface2); border: 1px solid var(--border); border-radius: 10px;
-    padding: 18px 20px; text-align: center;
-  }
-  .calc-result-card.highlight { border-color: rgba(46,204,113,.4); background: rgba(46,204,113,.06); }
-  .calc-result-label { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin-bottom: 8px; }
-  .calc-result-val { font-size: 1.5rem; font-weight: 800; }
-  .calc-result-val.adv  { color: var(--adv); }
-  .calc-result-val.plus { color: var(--plus-light); }
-  .calc-result-val.save { color: var(--ok); }
 
   /* ── PLUS EXCLUSIVES HUB ── */
   .excl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 16px; }
@@ -509,9 +484,6 @@
 
     /* Support grid */
     .support-grid { grid-template-columns: 1fr; gap: 12px; }
-
-    /* Calculator */
-    .calc-inputs { grid-template-columns: 1fr; gap: 12px; }
 
     /* Plus Exclusives grid */
     .excl-grid { grid-template-columns: 1fr; gap: 12px; }
@@ -1571,61 +1543,13 @@
   </div>
 
   <div class="section a3">
-    <div class="section-label">Rate Savings Calculator</div>
-    <div class="savings-calc">
-      <div class="calc-title">Estimate Your Annual Savings on Plus</div>
-      <div class="calc-sub">Enter your monthly GMV to see how much the lower Shopify Payments rate saves you annually on Plus vs Advanced.</div>
-      <div class="calc-inputs">
-        <div class="calc-field">
-          <label>Country / Rate Region</label>
-          <select id="calc-country" onchange="calcSavings()">
-            <option value="us">🇺🇸 United States (USD)</option>
-            <option value="ca">🇨🇦 Canada (CAD)</option>
-          </select>
-        </div>
-        <div class="calc-field">
-          <label>Monthly Online GMV ($)</label>
-          <input type="text" id="calc-online-gmv" placeholder="e.g. 500,000" oninput="calcSavings()">
-        </div>
-        <div class="calc-field">
-          <label>Monthly In-Person GMV ($)</label>
-          <input type="text" id="calc-inperson-gmv" placeholder="e.g. 50,000" oninput="calcSavings()">
-        </div>
-        <div class="calc-field">
-          <label>Monthly Third-Party GMV ($)</label>
-          <input type="text" id="calc-thirdparty-gmv" placeholder="e.g. 0" oninput="calcSavings()">
-        </div>
-      </div>
-      <div class="calc-results">
-        <div class="calc-result-card">
-          <div class="calc-result-label">Advanced Annual Fees</div>
-          <div class="calc-result-val adv" id="calc-adv-total">—</div>
-        </div>
-        <div class="calc-result-card">
-          <div class="calc-result-label">Plus Annual Fees</div>
-          <div class="calc-result-val plus" id="calc-plus-total">—</div>
-        </div>
-        <div class="calc-result-card highlight">
-          <div class="calc-result-label">Annual Rate Saving</div>
-          <div class="calc-result-val save" id="calc-saving">—</div>
-        </div>
-        <div class="calc-result-card highlight">
-          <div class="calc-result-label">Monthly Rate Saving</div>
-          <div class="calc-result-val save" id="calc-saving-mo">—</div>
-        </div>
-      </div>
-      <p class="rate-note" style="margin-top:18px;" id="calc-rate-note">Calculator uses US standard consumer card rates: 2.5% (Adv) vs 2.25% (Plus). In-person uses 2.5% (Adv) vs 2.25% (Plus) for US, and 1.7% (Adv) vs 1.6% (Plus) for Canada. Third-party uses 0.6% vs 0.2%. Does not include the fixed 30¢ per-transaction component or fixed plan fees. For illustrative purposes only.</p>
-    </div>
-  </div>
-
-  <div class="section a3">
     <div class="section-label">Why Rates Matter for B2B Merchants</div>
     <div class="impl-grid">
       <div class="impl-card plus">
         <span class="impl-icon">💳</span>
         <div class="impl-title">0.25% Online Rate Reduction <span class="impl-plan-tag plus">Plus</span></div>
         <div class="impl-body">On <strong>$1M/month in online GMV</strong>, the 0.25% rate difference saves <strong>$2,500/month — $30,000/year</strong>. For merchants processing $500K+/month, the rate saving alone can offset a significant portion of the Plus platform fee.</div>
-        <div class="impl-implication"><strong>Business Impact:</strong> Use the calculator above with your actual GMV. For many businesses processing $500K+ per month, the rate saving on Plus partially or fully offsets the platform fee difference — making the upgrade self-funding.</div>
+        <div class="impl-implication"><strong>Business Impact:</strong> For many businesses processing $500K+ per month, the rate saving on Plus partially or fully offsets the platform fee difference — making the upgrade self-funding.</div>
       </div>
       <div class="impl-card plus">
         <span class="impl-icon">🔌</span>
@@ -3628,49 +3552,6 @@ function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2000);
-}
-
-// ═══════════════ PAYMENTS CALCULATOR ═══════════════
-function parseGmv(id) {
-  const raw = document.getElementById(id).value.replace(/[^0-9.]/g, '');
-  return parseFloat(raw) || 0;
-}
-function fmtCurrency(n) {
-  if (n >= 1000000) return '$' + (n / 1000000).toFixed(2) + 'M';
-  if (n >= 1000) return '$' + Math.round(n).toLocaleString('en-US');
-  return '$' + n.toFixed(0);
-}
-function calcSavings() {
-  const country   = document.getElementById('calc-country').value;
-  const online    = parseGmv('calc-online-gmv');
-  const inperson  = parseGmv('calc-inperson-gmv');
-  const thirdparty = parseGmv('calc-thirdparty-gmv');
-
-  // Rates by country
-  const rates = {
-    us: { advOnline: 0.025, plusOnline: 0.0225, advInperson: 0.025, plusInperson: 0.0225 },
-    ca: { advOnline: 0.024, plusOnline: 0.0215, advInperson: 0.017, plusInperson: 0.016  }
-  };
-  const r = rates[country];
-
-  // Monthly fees
-  const advMo  = online * r.advOnline  + inperson * r.advInperson  + thirdparty * 0.006;
-  const plusMo = online * r.plusOnline + inperson * r.plusInperson + thirdparty * 0.002;
-  const saveMo = advMo - plusMo;
-
-  const hasGmv = (online + inperson + thirdparty) > 0;
-  document.getElementById('calc-adv-total').textContent    = hasGmv ? fmtCurrency(advMo * 12)  : '—';
-  document.getElementById('calc-plus-total').textContent   = hasGmv ? fmtCurrency(plusMo * 12) : '—';
-  document.getElementById('calc-saving').textContent       = hasGmv ? fmtCurrency(saveMo * 12) : '—';
-  document.getElementById('calc-saving-mo').textContent    = hasGmv ? fmtCurrency(saveMo)      : '—';
-
-  // Update rate note
-  const note = document.getElementById('calc-rate-note');
-  if (country === 'us') {
-    note.textContent = 'Calculator uses US standard consumer card rates: 2.5% (Adv) vs 2.25% (Plus) for both online and in-person. Third-party uses 0.6% vs 0.2%. Does not include the fixed 30¢ per-transaction component or fixed plan fees. For illustrative purposes only.';
-  } else {
-    note.textContent = 'Calculator uses Canada online credit card rates: 2.4% (Adv) vs 2.15% (Plus). In-person: 1.7% (Adv) vs 1.6% (Plus). Third-party uses 0.6% vs 0.2%. Does not include the fixed 30¢ per-transaction component or fixed plan fees. For illustrative purposes only.';
-  }
 }
 
 // ═══════════════ PLUS EXCLUSIVES HUB ═══════════════
